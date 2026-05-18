@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmffgebyxeiy"]
+
+[ext_resource type="Script" path="res://src/scripts/Enemy.cs" id="1_d8fnk"]
+[ext_resource type="Texture2D" uid="uid://bqvgb0jngqryn" path="res://src/assets/blue_beetle.png" id="1_plqfm"]
+[ext_resource type="Texture2D" uid="uid://bhp2usxkhlckd" path="res://src/assets/red_beetle.png" id="2_vnpla"]
+[ext_resource type="Texture2D" uid="uid://d4c6hjswdfd8g" path="res://src/assets/yellow_beetle.png" id="4_clm8f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3n6ak"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_plqfm")
+}],
+"loop": true,
+"name": &"blue_beetle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vnpla")
+}],
+"loop": true,
+"name": &"red_beetle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_clm8f")
+}],
+"loop": true,
+"name": &"yellow_beetle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_elesi"]
+radius = 31.6228
+
+[node name="Enemy" type="RigidBody2D"]
+gravity_scale = 0.0
+script = ExtResource("1_d8fnk")
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_3n6ak")
+animation = &"yellow_beetle"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_elesi")
+
+[node name="Visible" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="Visible" to="." method="OnVisibleScreenExited"]
