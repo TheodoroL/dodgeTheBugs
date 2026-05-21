@@ -12,6 +12,8 @@ public partial class Main : Node2D
     private Marker2D _startPosition;
     private Hud _hud;
 
+    private AudioStreamPlayer _gameOverSound;
+    private AudioStreamPlayer _BackgroundMusic;
 
     public override void _Ready()
     {
@@ -21,7 +23,8 @@ public partial class Main : Node2D
         _startPosition = GetNode<Marker2D>("StartPosition");
         _player = GetNode<Player>("Player");
         _hud = GetNode<Hud>("HUD");
-
+        _gameOverSound = GetNode<AudioStreamPlayer>("GameOver");
+        _BackgroundMusic = GetNode<AudioStreamPlayer>("BgMusic");
     }
 
 
@@ -40,7 +43,7 @@ public partial class Main : Node2D
 
         _hud.UpdateScore(Score);
         _hud.ShowMessage("Get Ready!");
-
+        _BackgroundMusic.Play();
         GetTree().CallGroup("Bugs", "queue_free");
     }
 
@@ -49,6 +52,8 @@ public partial class Main : Node2D
         _bugTimer.Stop();
         _scoreTimer.Stop();
          Score = 0;
+        _gameOverSound.Play();
+        _BackgroundMusic.Stop();
         _hud.ShowGameOver();
     }
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://b6d1tm5a5gj6c"]
+[gd_scene load_steps=8 format=3 uid="uid://b6d1tm5a5gj6c"]
 
 [ext_resource type="Script" path="res://src/scripts/Hud.cs" id="1_n28fj"]
 [ext_resource type="FontFile" uid="uid://cwbt2ugsjq30h" path="res://src/font/Dihil.ttf" id="1_yrh3g"]
@@ -25,6 +25,13 @@ expand_margin_left = 10.0
 expand_margin_top = 10.0
 expand_margin_right = 20.0
 expand_margin_bottom = 5.0
+
+[sub_resource type="InputEventAction" id="InputEventAction_dfvhu"]
+action = &"start_game"
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_nod8w"]
+events = [SubResource("InputEventAction_dfvhu")]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_n28fj")
@@ -96,6 +103,7 @@ theme_override_styles/focus = ExtResource("2_eivpc")
 theme_override_styles/hover = ExtResource("2_eivpc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_daa40")
 theme_override_styles/normal = SubResource("StyleBoxFlat_3ph0l")
+shortcut = SubResource("Shortcut_nod8w")
 text = "Start"
 
 [node name="MessageTimer" type="Timer" parent="Control"]
