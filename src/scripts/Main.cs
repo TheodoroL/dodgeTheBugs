@@ -5,14 +5,13 @@ public partial class Main : Node2D
     [Export]
     public PackedScene BugScene {get; set;}
     public int Score {get; private set;}
-
     private Player _player;
-
     private Timer _bugTimer;
     private Timer _scoreTimer;
     private Timer _startTimer;
-
     private Marker2D _startPosition;
+    private Hud _hud;
+
 
     public override void _Ready()
     {
@@ -20,12 +19,9 @@ public partial class Main : Node2D
         _scoreTimer = GetNode<Timer>("ScoreTimer");
         _startTimer = GetNode<Timer>("StartTimer");
         _startPosition = GetNode<Marker2D>("StartPosition");
-
-
         _player = GetNode<Player>("Player");
+        _hud = GetNode<Hud>("HUD");
 
-
-        NewGame();
     }
 
 
@@ -33,6 +29,7 @@ public partial class Main : Node2D
     {
         _bugTimer.Stop();
         _scoreTimer.Stop();    
+        GameOver();
     }
 
     public void NewGame()
@@ -40,8 +37,20 @@ public partial class Main : Node2D
         _startTimer.Start();
 
         _player.StartPos(_startPosition.Position);
+
+        _hud.UpdateScore(Score);
+        _hud.ShowMessage("Get Ready!");
+
+        GetTree().CallGroup("Bugs", "queue_free");
     }
 
+    public void GameOver()
+    {
+        _bugTimer.Stop();
+        _scoreTimer.Stop();
+         Score = 0;
+        _hud.ShowGameOver();
+    }
 
     public void BugTimeout()
     {
@@ -67,6 +76,7 @@ public partial class Main : Node2D
     public void ScoreTimeout()
     {
         Score++;
+        _hud.UpdateScore(Score);
     }
     public void StartTimeout()
     {

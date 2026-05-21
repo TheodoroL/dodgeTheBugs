@@ -1,0 +1,106 @@
+[gd_scene load_steps=6 format=3 uid="uid://b6d1tm5a5gj6c"]
+
+[ext_resource type="Script" path="res://src/scripts/Hud.cs" id="1_n28fj"]
+[ext_resource type="FontFile" uid="uid://cwbt2ugsjq30h" path="res://src/font/Dihil.ttf" id="1_yrh3g"]
+[ext_resource type="StyleBox" uid="uid://bhri8tp8pgowt" path="res://src/styles/hud.tres" id="2_eivpc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daa40"]
+bg_color = Color(0.52549, 0.25098, 0.937255, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ph0l"]
+bg_color = Color(0.52549, 0.556863, 0.937255, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_n28fj")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreLabel" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_top = 39.0
+offset_right = 24.0
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yrh3g")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -99.0
+offset_right = 20.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_yrh3g")
+theme_override_font_sizes/font_size = 64
+text = "DODGE THE BUGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -96.0
+offset_right = 26.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.878431, 0.764706, 0.176471, 1)
+theme_override_colors/font_pressed_color = Color(0.878431, 0.764706, 0.176471, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_yrh3g")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/focus = ExtResource("2_eivpc")
+theme_override_styles/hover = ExtResource("2_eivpc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_daa40")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ph0l")
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="Control"]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="Control/StartButton" to="." method="ButtonPressed"]
+[connection signal="timeout" from="Control/MessageTimer" to="." method="MessageTimeout"]

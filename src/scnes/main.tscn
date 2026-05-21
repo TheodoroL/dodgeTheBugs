@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://bajm1olj4yl0x"]
+[gd_scene load_steps=6 format=3 uid="uid://bajm1olj4yl0x"]
 
 [ext_resource type="Script" path="res://src/scripts/Main.cs" id="1_0qewy"]
 [ext_resource type="PackedScene" uid="uid://r00by7ma8nv8" path="res://src/scnes/player.tscn" id="1_xo0vd"]
 [ext_resource type="PackedScene" uid="uid://cmffgebyxeiy" path="res://src/scnes/enemy.tscn" id="2_ydk2f"]
+[ext_resource type="PackedScene" uid="uid://b6d1tm5a5gj6c" path="res://src/scnes/hud.tscn" id="4_v823a"]
 
 [sub_resource type="Curve2D" id="Curve2D_bqn1d"]
 _data = {
@@ -15,7 +16,7 @@ script = ExtResource("1_0qewy")
 BugScene = ExtResource("2_ydk2f")
 
 [node name="Player" parent="." instance=ExtResource("1_xo0vd")]
-position = Vector2(2, 3)
+position = Vector2(267, 89)
 
 [node name="BugTimer" type="Timer" parent="."]
 wait_time = 0.5
@@ -34,7 +35,10 @@ curve = SubResource("Curve2D_bqn1d")
 
 [node name="BugPathLocation" type="PathFollow2D" parent="BugPath"]
 
+[node name="HUD" parent="." instance=ExtResource("4_v823a")]
+
 [connection signal="Hit" from="Player" to="." method="OnPlayerHit"]
 [connection signal="timeout" from="BugTimer" to="." method="BugTimeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="ScoreTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="StartTimeout"]
+[connection signal="StartGame" from="HUD" to="." method="NewGame"]

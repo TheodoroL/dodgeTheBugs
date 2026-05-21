@@ -35,7 +35,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_elesi"]
 radius = 31.6228
 
-[node name="Enemy" type="RigidBody2D"]
+[node name="Enemy" type="RigidBody2D" groups=["Bugs"]]
 gravity_scale = 0.0
 script = ExtResource("1_d8fnk")
 
